@@ -35,7 +35,7 @@ int	main()
 		}
 		else if (answer == "SEARCH")
 		{
-			repertoire.search_contact();
+			repertoire.print_repertoire();
 			repertoire.print_contact();
 		}
 		else if (answer == "EXIT")

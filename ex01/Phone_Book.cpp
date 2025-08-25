@@ -32,7 +32,7 @@ std::string	checksize(const std::string& str)
 }
 
 
-void	PhoneBook::search_contact()
+void	PhoneBook::print_repertoire()
 {
 	int	i = 0;
 	std::cout << std::endl;
@@ -43,26 +43,69 @@ void	PhoneBook::search_contact()
 	while ( i < 8)
 	{
 		std::cout << std::setw(10) << i << "|";
-		std::cout << std::setw(10) << checksize(_contacts[i]._first_name) << "|";
-		std::cout << std::setw(10) << checksize(_contacts[i]._last_name) << "|";
-		std::cout << std::setw(10) << checksize(_contacts[i]._nickname) << "|" << std::endl;
+		std::cout << std::setw(10) << checksize(_contacts[i].getFirstName()) << "|";
+		std::cout << std::setw(10) << checksize(_contacts[i].getLastName()) << "|";
+		std::cout << std::setw(10) << checksize(_contacts[i].getNickname()) << "|" << std::endl;
 		i++;
 	}
 	std::cout << std::endl;
 }
 
+int	is_not_all_numbers(const std::string& str)
+{
+	size_t i = 0;
+	while (i < str.size())
+	{
+		if (str[i] < '0' || str[i] > '9')
+			return (1);
+		i++;
+	}
+	return (0);
+	
+}
+
 void	PhoneBook::print_contact()
 {
 	int	i = 0;
-	std::string str;
-	std::cout << "What's the contact's index ?"<< std::endl;
-	getline(std::cin, str);
 
-	i = atoi(str.c_str());
+	while (1)
+	{
+		std::string str;
+		std::cout << "What's the contact's index ?"<< std::endl;
+		if (!getline(std::cin, str))
+			exit(0);
+		if (str.empty())
+		{
+			std::cout << "Invalid Input. Please enter a number." << std::endl;
+			continue;
+		}
+		if (is_not_all_numbers(str))
+		{
+			std::cout << "Invalid Input. Please enter a number." << std::endl;
+			continue;
+		}
+		i = atoi(str.c_str());
+		if (i < 0 || i > 7)
+		{
+			std::cout << "Wrong index. Please enter a valid index." << std::endl;
+			continue;
+		}
+		if (_contacts[i].getFirstName().empty())
+		{
+			std::cout << "No contact at index " << i << std::endl;
+			std::cout << "Please enter a valid index." << std::endl;
+			continue;
+		}
+		break;
+	}
 	std::cout << "First Name: ";
-	std::cout << _contacts[i]._first_name << std::endl;
+	std::cout << _contacts[i].getFirstName() << std::endl;
 	std::cout << "Last Name: ";
-	std::cout << _contacts[i]._last_name << std::endl;
+	std::cout << _contacts[i].getLastName() << std::endl;
 	std::cout << "Nickname: ";
-	std::cout << _contacts[i]._nickname << std::endl;
+	std::cout << _contacts[i].getNickname() << std::endl;
+	std::cout << "Phone Number: ";
+	std::cout << _contacts[i].getPhoneNumber() << std::endl;
+	std::cout << "Darkest Secret: ";
+	std::cout << _contacts[i].getDarkestSecret() << std::endl;
 }

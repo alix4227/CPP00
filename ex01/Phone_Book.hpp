@@ -12,7 +12,7 @@ class	PhoneBook
 	public:
 	PhoneBook();
 	void	add_contact(const Contact& nouveaucontact);
-	void	search_contact();
+	void	print_repertoire();
 	void	print_contact();
 
 	private:
