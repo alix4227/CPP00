@@ -4,6 +4,7 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include <cstdlib>
 #include "Contact.hpp"
 
 class	PhoneBook
@@ -12,6 +13,7 @@ class	PhoneBook
 	PhoneBook();
 	void	add_contact(const Contact& nouveaucontact);
 	void	search_contact();
+	void	print_contact();
 
 	private:
 	Contact _contacts[8];
