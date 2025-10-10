@@ -11,7 +11,7 @@ class	PhoneBook
 {
 	public:
 	PhoneBook();
-	void	add_contact(const Contact& nouveaucontact);
+	void	add_contact(Contact const& nouveaucontact);
 	void	print_repertoire();
 	void	print_contact();
 
