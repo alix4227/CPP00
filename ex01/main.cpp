@@ -1,7 +1,41 @@
 #include <iostream>
 #include <string>
 #include "Contact.hpp"
-#include "Phone_Book.hpp"
+#include "PhoneBook.hpp"
+
+std::string get_phone_number(std::string const& str, PhoneBook& repertoire)
+{
+	std::string input;
+	std::cout << str << std::endl;
+	while (1)
+	{
+		getline(std::cin, input);
+		if (input.size() < 2 || repertoire.is_not_all_numbers(input))
+		{
+			std::cout << "Invalid Input. Please enter a valid number." << std::endl;
+			continue;
+		}
+		break;
+	}
+	return (input);
+}
+
+std::string get_input(std::string const& str, PhoneBook& repertoire)
+{
+	std::string input;
+	std::cout << str << std::endl;
+	while (1)
+	{
+		getline(std::cin, input);
+		if (input.empty()|| !repertoire.is_not_all_numbers(input))
+		{
+			std::cout << "Invalid Input. Please enter a valid input." << std::endl;
+			continue;
+		}
+		break;
+	}
+	return (input);
+}
 
 int	main()
 {
@@ -20,16 +54,11 @@ int	main()
 		getline(std::cin, answer);
 		if (answer == "ADD")
 		{
-			std::cout << "Enter first name" << std::endl;
-			getline(std::cin, first_name);
-			std::cout << "Enter last name" << std::endl;
-			getline(std::cin, last_name);
-			std::cout << "Enter nickname" << std::endl;
-			getline(std::cin, nickname);
-			std::cout << "Enter phone number" << std::endl;
-			getline(std::cin, phone_number);
-			std::cout << "Enter darkest secret" << std::endl;
-			getline(std::cin, darkest_secret);
+			first_name = get_input("Enter first name",repertoire);
+			last_name = get_input("Enter last name", repertoire);
+			nickname = get_input("Enter nickname", repertoire);
+			phone_number = get_phone_number("Enter phone number", repertoire);
+			darkest_secret = get_input("Enter darkest secret", repertoire);
 			Contact new_contact(first_name, last_name, nickname, phone_number, darkest_secret);
 			repertoire.add_contact(new_contact);
 		}
@@ -40,5 +69,7 @@ int	main()
 		}
 		else if (answer == "EXIT")
 			return (0);
+		else
+			std::cout << "Invalid input. Please enter a valid command." << std::endl;
 	}
 }

@@ -1,5 +1,5 @@
-#ifndef PHONE_BOOK_HPP
-#define PHONE_BOOK_HPP
+#ifndef PHONEBOOK_HPP
+#define PHONEBOOK_HPP
 
 #include <iostream>
 #include <iomanip>
@@ -14,7 +14,7 @@ class	PhoneBook
 	void	add_contact(Contact const& nouveaucontact);
 	void	print_repertoire();
 	void	print_contact();
-
+	int		is_not_all_numbers(const std::string& str);
 	private:
 	Contact _contacts[8];
 	int	_nb_contacts_utilises;

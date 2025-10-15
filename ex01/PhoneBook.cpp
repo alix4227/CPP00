@@ -1,4 +1,4 @@
-#include "Phone_Book.hpp"
+#include "PhoneBook.hpp"
 #include "Contact.hpp"
 #include <string>
 #include <cstdlib>
@@ -51,7 +51,7 @@ void	PhoneBook::print_repertoire()
 	std::cout << std::endl;
 }
 
-int	is_not_all_numbers(const std::string& str)
+int	PhoneBook::is_not_all_numbers(const std::string& str)
 {
 	size_t i = 0;
 	while (i < str.size())
@@ -67,7 +67,7 @@ int	is_not_all_numbers(const std::string& str)
 void	PhoneBook::print_contact()
 {
 	int	i = 0;
-
+	PhoneBook checker;
 	while (1)
 	{
 		std::string str;
@@ -79,7 +79,7 @@ void	PhoneBook::print_contact()
 			std::cout << "Invalid Input. Please enter a number." << std::endl;
 			continue;
 		}
-		if (is_not_all_numbers(str))
+		if (checker.is_not_all_numbers(str))
 		{
 			std::cout << "Invalid Input. Please enter a number." << std::endl;
 			continue;
