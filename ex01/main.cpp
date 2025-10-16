@@ -27,7 +27,7 @@ std::string get_input(std::string const& str, PhoneBook& repertoire)
 	while (1)
 	{
 		getline(std::cin, input);
-		if (input.empty()|| !repertoire.is_not_all_numbers(input))
+		if (input.empty()|| repertoire.is_not_all_alpha(input))
 		{
 			std::cout << "Invalid Input. Please enter a valid input." << std::endl;
 			continue;

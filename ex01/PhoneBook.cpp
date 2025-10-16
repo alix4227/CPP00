@@ -56,12 +56,27 @@ int	PhoneBook::is_not_all_numbers(const std::string& str)
 	size_t i = 0;
 	while (i < str.size())
 	{
-		if (str[i] < '0' || str[i] > '9')
+		if (!isdigit(str[i]))
 			return (1);
 		i++;
 	}
 	return (0);
-	
+}
+
+int	PhoneBook::is_not_all_alpha(const std::string& str)
+{
+	size_t i = 0;
+	while (i < str.size() && isspace(str[i]))
+		i++;
+	if (i == str.size())
+		return (1);
+	while (i < str.size())
+	{
+		if (isdigit(str[i]))
+			return (1);
+		i++;
+	}
+	return (0);
 }
 
 void	PhoneBook::print_contact()
